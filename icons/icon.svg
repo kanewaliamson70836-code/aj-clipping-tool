@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#0B0B0F"/>
-<rect x="10" y="10" width="492" height="492" rx="104" fill="none" stroke="#24242C" stroke-width="4"/>
-<g transform="translate(0 -44)">
-<rect x="84" y="170" width="344" height="190" rx="26" fill="none" stroke="#FFD23F" stroke-width="12"/>
-<rect x="68" y="170" width="36" height="190" rx="16" fill="#FFD23F"/>
-<rect x="408" y="170" width="36" height="190" rx="16" fill="#FFD23F"/>
-<path d="M86 240v50M426 240v50" stroke="#0B0B0F" stroke-width="7" stroke-linecap="round"/>
-<path d="M152 322l50-124 50 124M170 284h64" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="miter" stroke-linecap="butt"/>
-<path d="M300 198h76M338 198v82q0 42-40 42" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#6B6B78"><rect x="150" y="402" width="10" height="26" rx="5"/><rect x="176" y="392" width="10" height="46" rx="5"/><rect x="202" y="404" width="10" height="22" rx="5"/><rect x="228" y="388" width="10" height="54" rx="5"/><rect x="254" y="398" width="10" height="34" rx="5"/><rect x="280" y="390" width="10" height="50" rx="5"/><rect x="306" y="404" width="10" height="22" rx="5"/><rect x="332" y="394" width="10" height="42" rx="5"/><rect x="358" y="406" width="10" height="18" rx="5"/></g>
-</g>
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="80" y1="130" x2="440" y2="430"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FF8A00"/></linearGradient>
+<radialGradient id="b" cx=".3" cy=".1" r="1"><stop offset="0" stop-color="#26262E"/><stop offset="1" stop-color="#0A0A0D"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#b)"/>
+<rect x="8" y="8" width="496" height="496" rx="110" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>
+<path d="M76 352 L160 144 L244 352" fill="none" stroke="url(#g)" stroke-width="44" stroke-linejoin="miter" stroke-miterlimit="10"/>
+<path d="M110 280H210" fill="none" stroke="url(#g)" stroke-width="36"/>
+<path d="M372 144V300Q372 356 318 356Q300 356 286 350" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="408" width="344" height="14" rx="7" fill="#fff" fill-opacity=".14"/>
+<rect x="84" y="408" width="190" height="14" rx="7" fill="url(#g)"/>
+<circle cx="274" cy="415" r="15" fill="#fff"/>
 </svg>
