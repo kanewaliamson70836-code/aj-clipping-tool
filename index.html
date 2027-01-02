@@ -1,13 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex"><title>Clipping Tool</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap" rel="stylesheet"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
-body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
-.box{width:100%;max-width:340px;text-align:center}.box img{width:96px;height:96px;border-radius:26px;box-shadow:0 8px 30px #0009}
-h1{margin:16px 0 4px;font-size:26px;letter-spacing:-.3px}p{margin:0 0 22px;color:#9b9ba8;font-size:14px}
-input{width:100%;background:#0e0e12;border:1.5px solid #2d2d36;border-radius:14px;color:#fff;font:700 26px/1 ui-monospace,Menlo,monospace;letter-spacing:.35em;text-align:center;text-transform:uppercase;padding:16px 8px 16px 18px;outline:none}
-input:focus{border-color:#ffd23f}button{width:100%;margin-top:12px;border:0;border-radius:14px;background:#ffd23f;color:#111;font:800 17px system-ui;padding:16px;cursor:pointer}
-button:disabled{opacity:.6}#e{color:#ff6b81;min-height:20px;margin-top:12px;font-size:14px}</style></head><body>
-<form class="box" id="f" autocomplete="off"><img src="icons/icon.svg" alt=""><h1 style="font-family:Outfit,system-ui,sans-serif">Clipping Tool</h1><p>Enter your access code<span id="orf"></span></p>
-<input id="c" maxlength="5" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Access code" autofocus><button id="b" type="submit">Open</button><div id="e"></div><div id="fp" style="display:none;margin-top:18px"><div style="color:#9b9ba8;font-size:13px;margin-bottom:8px">or show your face</div><video id="fv" playsinline muted style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #8b7bff;background:#111;transform:scaleX(-1)"></video><div id="fm" style="color:#ffd23f;font-size:13px;min-height:18px;margin-top:6px"></div></div></form>
+<style>*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100%}
+body{display:flex;align-items:center;justify-content:center;height:100dvh;overflow:hidden;padding:12px}
+.box{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;gap:10px;max-height:100%}
+.top{display:flex;align-items:center;justify-content:center;gap:12px}.top img{width:48px;height:48px;border-radius:14px}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}
+.card{background:#0e0e14;border:1.5px solid #2d2d3a;border-radius:20px;padding:12px 14px}
+.face{border-color:#8b7bff;background:linear-gradient(160deg,#17142b,#0d0d14)}
+.tt{font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}.tt i{font-style:normal;background:#8b7bff;border-radius:99px;font-size:10px;padding:2px 8px}
+#fv{width:min(150px,24dvh);height:min(150px,24dvh);object-fit:cover;border-radius:50%;border:3px solid #8b7bff;background:#111;transform:scaleX(-1);margin:8px auto 2px;display:block}
+#fm{color:#ffd23f;font-size:13px;min-height:18px}
+.sub{color:#9b9ba8;font-size:12.5px;margin-top:2px}
+input{width:100%;background:#0e0e12;border:1.5px solid #2d2d36;border-radius:14px;color:#fff;font:700 24px/1 ui-monospace,Menlo,monospace;letter-spacing:.35em;text-align:center;text-transform:uppercase;padding:13px 8px 13px 18px;outline:none;margin-top:8px}
+input:focus{border-color:#ffd23f}button{width:100%;margin-top:8px;border:0;border-radius:14px;background:#ffd23f;color:#111;font:800 16px system-ui;padding:13px;cursor:pointer}
+button:disabled{opacity:.6}#e{color:#ff6b81;min-height:18px;font-size:13px;margin-top:6px}</style></head><body>
+<form class="box" id="f" autocomplete="off"><div class="top"><img src="icons/icon.svg" alt=""><h1 style="font-family:Outfit,system-ui,sans-serif">Clipping Tool</h1></div>
+<div class="card face"><div class="tt">&#128274; Face lock <i>BEST PRIVACY</i></div><video id="fv" playsinline muted></video><div id="fm">Face lock is off on this device</div><div class="sub" id="fs">Open the tool once with the code, then set your face on the first page. After that your face opens it in 1 to 2 seconds.</div></div>
+<div class="card"><div class="tt">Access code</div><input id="c" maxlength="5" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Access code"><button id="b" type="submit">Open</button><div id="e"></div></div></form>
 <script>
 (async()=>{
 const $=id=>document.getElementById(id),ITER=250000;
@@ -29,15 +37,15 @@ async function go(code,silent){
 $("f").onsubmit=e=>{e.preventDefault();const v=$("c").value.trim().toUpperCase();if(v.length<4){$("e").textContent="Type the 5 character code.";return}go(v,false)};
 let fl=null,sc="";try{sc=localStorage.getItem("aj_code")||"";if(localStorage.getItem("aj_facelock")==="1"&&sc)fl=JSON.parse(localStorage.getItem("aj_face")||"null")}catch{}
 if(fl&&fl.length){(async()=>{
- const fp=$("fp"),fv=$("fv"),fm=$("fm");fp.style.display="block";let st=null,done=false;window.__fstop=()=>{done=true;try{st&&st.getTracks().forEach(t=>t.stop())}catch{}};
- try{fm.textContent="Starting camera...";st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640}},audio:false});fv.srcObject=st;await fv.play();
-  const base=new URL("face/",location.href).href,api=await import(base+"face-api.js"),f=api.default&&api.default.nets?api.default:api;
-  try{await f.tf.setBackend("webgl")}catch{}await f.tf.ready();fm.textContent="Loading face model...";
-  await f.nets.tinyFaceDetector.loadFromUri(base);await f.nets.faceLandmark68TinyNet.loadFromUri(base);await f.nets.faceRecognitionNet.loadFromUri(base);
-  const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));let ok=0;fm.textContent="Looking for you...";
-  while(!done){const r=await f.detectSingleFace(fv,new f.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5})).withFaceLandmarks(true).withFaceDescriptor();
-   if(r&&fl.some(x=>dist(x,Array.from(r.descriptor))<.5)){if(++ok>=2){done=true;fm.textContent="Hello!";st.getTracks().forEach(t=>t.stop());go(sc,true);return}}else{ok=0;fm.textContent=r?"Not recognised":"Looking for you..."}
-   await new Promise(z=>setTimeout(z,450))}
+ const fv=$("fv"),fm=$("fm");$("fs").textContent="Look at the camera. It opens by itself.";let st=null,done=false;window.__fstop=()=>{done=true;try{st&&st.getTracks().forEach(t=>t.stop())}catch{}};
+ try{fm.textContent="Starting...";const base=new URL("face/",location.href).href;
+  const camP=navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:480},height:{ideal:480}},audio:false}).then(async s=>{st=s;fv.srcObject=s;await fv.play()});
+  const modP=(async()=>{const api=await import(base+"face-api.js"),f=api.default&&api.default.nets?api.default:api;try{await f.tf.setBackend("webgl")}catch{}await f.tf.ready();await Promise.all([f.nets.tinyFaceDetector.loadFromUri(base),f.nets.faceLandmark68TinyNet.loadFromUri(base),f.nets.faceRecognitionNet.loadFromUri(base)]);return f})();
+  const [,f]=await Promise.all([camP,modP]);
+  const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i])),opt=new f.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:.45});let ok=0;fm.textContent="Looking for you...";
+  while(!done){const r=await f.detectSingleFace(fv,opt).withFaceLandmarks(true).withFaceDescriptor();
+   if(r&&fl.some(x=>dist(x,Array.from(r.descriptor))<.5)){if(++ok>=2){done=true;fm.textContent="Hello!";st.getTracks().forEach(t=>t.stop());go(sc,true);return}}else{ok=0;fm.textContent=r?"Not recognised. Use the code below.":"Looking for you..."}
+   await new Promise(z=>setTimeout(z,60))}
  }catch(x){fm.textContent="Face lock could not start. Use the access code.";try{st&&st.getTracks().forEach(t=>t.stop())}catch{}}
 })()}
 })();
